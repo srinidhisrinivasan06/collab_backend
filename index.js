@@ -23,7 +23,15 @@ app.use(cors());
 app.use(express.json());
 
 // Connect to Database
-connectDB();
+let dbConnected = false;
+connectDB().then(connected => {
+  dbConnected = connected;
+  if (connected) {
+    console.log('✅ Database ready for use');
+  } else {
+    console.log('⚠️  Running without database - some features may not work');
+  }
+});
 
 // Test route
 app.get('/', (req, res) => {
@@ -79,8 +87,18 @@ io.on('connection', (socket) => {
   });
 });
 
+// Global error handling
+process.on('uncaughtException', (error) => {
+  console.error('Uncaught Exception:', error.message);
+});
+
+process.on('unhandledRejection', (error) => {
+  console.error('Unhandled Rejection:', error.message);
+});
+
 const PORT = process.env.PORT || 5000;
 
 httpServer.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+  console.log(`✅ Server running on port ${PORT}`);
+  console.log(`🌐 Test at: http://localhost:${PORT}`);
 });
