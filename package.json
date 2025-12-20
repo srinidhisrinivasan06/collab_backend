@@ -4,7 +4,8 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "start": "nodemon index.js",
+    "start": "node working-server.js",
+    "dev": "nodemon working-server.js",
     "simple": "nodemon simple-server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
