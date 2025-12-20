@@ -9,13 +9,16 @@ const app = express();
 const httpServer = createServer(app);
 const io = new Server(httpServer, {
   cors: {
-    origin: "http://localhost:5173",
+    origin: ["http://localhost:5173", "https://your-frontend-url.vercel.app"],
     methods: ["GET", "POST"]
   }
 });
 
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: ["http://localhost:5173", "https://your-frontend-url.vercel.app"],
+  credentials: true
+}));
 app.use(express.json());
 
 // In-memory storage (temporary)
@@ -136,7 +139,7 @@ io.on('connection', (socket) => {
   });
 });
 
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
 httpServer.listen(PORT, () => {
   console.log(`✅ Server running on port ${PORT}`);
