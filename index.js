@@ -13,7 +13,7 @@ const app = express();
 const httpServer = createServer(app);
 const io = new Server(httpServer, {
   cors: {
-    origin: "http://localhost:5173",
+    origin: "*",
     methods: ["GET", "POST"]
   }
 });
@@ -23,15 +23,7 @@ app.use(cors());
 app.use(express.json());
 
 // Connect to Database
-let dbConnected = false;
-connectDB().then(connected => {
-  dbConnected = connected;
-  if (connected) {
-    console.log('✅ Database ready for use');
-  } else {
-    console.log('⚠️  Running without database - some features may not work');
-  }
-});
+connectDB();
 
 // Test route
 app.get('/', (req, res) => {

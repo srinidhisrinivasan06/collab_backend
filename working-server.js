@@ -9,16 +9,13 @@ const app = express();
 const httpServer = createServer(app);
 const io = new Server(httpServer, {
   cors: {
-    origin: ["http://localhost:5173", "https://your-frontend-url.vercel.app"],
+    origin: "*",
     methods: ["GET", "POST"]
   }
 });
 
 // Middleware
-app.use(cors({
-  origin: ["http://localhost:5173", "https://your-frontend-url.vercel.app"],
-  credentials: true
-}));
+app.use(cors());
 app.use(express.json());
 
 // In-memory storage (temporary)
@@ -39,7 +36,7 @@ app.post('/api/auth/signup', async (req, res) => {
     if (existingUser) {
       return res.status(400).json({ message: 'User already exists' });
     }
-
+ 
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const user = {
